@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Tableau de Bord - Ma Banque</title>
+    <!-- Lien vers Bootstrap CSS pour les styles -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa; /* Une couleur de fond douce */
+            min-height: 100vh; /* Assure que la page prend au moins toute la hauteur de l'écran */
+            display: flex;
+            flex-direction: column; /* Permet au contenu de s'empiler et au footer de rester en bas */
+        }
+        .navbar-custom {
+            background-color: rgba(255, 255, 255, 0.8);
+            border-bottom: 2px solid #1a5c37;
+        }
+        .text-primary-custom {
+            color: #1a5c37 !important; /* Vert foncé */
+        }
+        .bg-primary-custom {
+            background-color: #1a5c37 !important; /* Vert foncé */
+        }
+        .card-custom {
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .card-header-custom {
+            background-color: #87a96b; /* Un vert plus clair pour l'en-tête de la carte */
+            color: white;
+            border-top-left-radius: 1rem;
+            border-top-right-radius: 1rem;
+        }
+        /* Style pour le conteneur principal */
+        main {
+            flex-grow: 1; /* Permet au contenu principal de prendre tout l'espace disponible */
+        }
+        footer {
+            margin-top: auto; /* Pousse le footer vers le bas de la page */
+        }
+        .partner-logo-container {
+            padding: 1rem;
+            margin: 0.5rem;
+            border: 2px solid #1a5c37;
+            border-radius: 10px;
+            transition: transform 0.2s;
+        }
+        .partner-logo-container:hover {
+            transform: scale(1.05);
+        }
+        .top-banner {
+            background-color: #003366; /* Un bleu foncé comme sur la photo */
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            text-align: center; /* Centrer le texte */
+            font-size: 2rem; /* Rendre le texte un peu moins grand */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barre de navigation (navbar) -->
+    <nav class="navbar navbar-expand-lg navbar-light navbar-custom">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+          <img src="CA_credit_agricole_01_color_RVB.png" alt="Logo de la banque" width="40" height="40" class="d-inline-block align-text-top">
+          <span class="ms-2 fw-bold text-primary-custom">Ma Banque</span>
+        </a>
+        <div class="d-flex ms-auto">
+          <button class="btn btn-outline-danger" onclick="window.location.href='index.html'">Déconnexion</button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container my-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="text-primary-custom">Bienvenue, Bernard Dermac</h1>
+        </div>
+
+        <div class="row">
+            <div class="col-12 text-center mb-4">
+                <div class="top-banner d-inline-block">
+                    <span class="fw-bold">Solde bloqué:</span>
+                    <span class="ms-2">1 070 000,00 €</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section des soldes de comptes -->
+        <div class="row">
+            <div class="col-12 mb-4">
+                <div class="card card-custom">
+                    <div class="card-header card-header-custom">
+                        <h5 class="mb-0">Synthèse comptes</h5>
+                    </div>
+                    <div class="card-body">
+                        <h6 class="card-title text-muted mb-3">Comptes personnels</h6>
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Type de compte</th>
+                                        <th scope="col">N° de compte</th>
+                                        <th scope="col">En valeur</th>
+                                        <th scope="col">En opération</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="fw-bold">CCQ</td>
+                                        <td>123456789</td>
+                                        <td>1 070 000,00 €</td>
+                                        <td>1 070 000,00 €</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="ps-4 text-danger fst-italic">Encours cartes Opérations débitées en FEV</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td class="text-danger">- 100,00 €</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="ps-4 text-danger fst-italic">Encours cartes Opérations débitées en JAN</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td class="text-danger">- 120,50 €</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="ps-4 text-danger fst-italic">Paiement Loyer</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td class="text-danger">- 850,00 €</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">CSL</td>
+                                        <td>123456790</td>
+                                        <td>26,10 €</td>
+                                        <td>26,10 €</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">LDO</td>
+                                        <td>123456791</td>
+                                        <td>6 000,00 €</td>
+                                        <td>6 000,00 €</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">LIV A</td>
+                                        <td>123456792</td>
+                                        <td>3 172,00 €</td>
+                                        <td>3 172,00 €</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nouvelle section pour les informations bancaires -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card card-custom">
+                    <div class="card-header card-header-custom">
+                        <h5 class="mb-0">Informations Bancaires</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <p class="mb-1 fw-bold">Nom du titulaire :</p>
+                                <p class="text-muted">Bernard Dermac</p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <p class="mb-1 fw-bold">IBAN :</p>
+                                <p class="text-muted">FR76 1234 5678 9012 3456 7890 123</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="mb-1 fw-bold">BIC :</p>
+                                <p class="text-muted">AGRIFRPP823</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section pour d'autres éléments (Historique des transactions, etc.) -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card card-custom">
+                    <div class="card-header card-header-custom">
+                        <h5 class="mb-0">Historique des transactions</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Date</th>
+                                        <th scope="col">Description</th>
+                                        <th scope="col">Montant</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>23/12/2021</td>
+                                        <td>Paiement facture téléphone</td>
+                                        <td class="text-danger">- 59,99 €</td>
+                                    </tr>
+                                    <tr>
+                                        <td>15/12/2021</td>
+                                        <td>Virement reçu (Salaire)</td>
+                                        <td class="text-success">+ 2 500,00 €</td>
+                                    </tr>
+                                    <tr>
+                                        <td>10/12/2021</td>
+                                        <td>Achat en ligne (Amazon)</td>
+                                        <td class="text-danger">- 120,50 €</td>
+                                    </tr>
+                                    <tr>
+                                        <td>05/12/2021</td>
+                                        <td>Retrait DAB</td>
+                                        <td class="text-danger">- 100,00 €</td>
+                                    </tr>
+                                    <tr>
+                                        <td>01/12/2021</td>
+                                        <td>Paiement loyer</td>
+                                        <td class="text-danger">- 850,00 €</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Pied de page (footer) -->
+    <footer class="text-center text-lg-start bg-light mt-auto">
+      <div class="container p-4">
+        <div class="row">
+          <div class="col-lg-6 col-md-12 mb-4 mb-md-0">
+            <h5 class="text-uppercase text-primary-custom">Assistance Client</h5>
+            <p>
+              Pour toute question, n'hésitez pas à nous contacter par e-mail.
+            </p>
+          </div>
+
+          <div class="col-lg-6 col-md-6 mb-4 mb-md-0">
+            <h5 class="text-uppercase text-primary-custom">Contact</h5>
+            <ul class="list-unstyled mb-0">
+              <li>
+                <a href="mailto:support@mabanque.com" class="text-dark">support@mabanque.com</a>
+              </li>
+              <li>
+                <a href="mailto:reclamations@mabanque.com" class="text-dark">reclamations@mabanque.com</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="row mt-4">
+          <div class="col-12">
+            <h5 class="text-uppercase text-center text-primary-custom">Nos Partenaires</h5>
+            <div class="d-flex flex-wrap justify-content-center align-items-center">
+              <!-- Logos des partenaires -->
+              <div class="p-2 text-center partner-logo-container">
+                <img src="caceisblockchainpostmarketsme-768x432.png" alt="Caceis" style="max-height: 50px;">
+                <p class="mt-2 text-muted">Caceis</p>
+              </div>
+              <div class="p-2 text-center partner-logo-container">
+                <img src="crelan_logo.png" alt="Crelan" style="max-height: 50px;">
+                <p class="mt-2 text-muted">Crelan</p>
+              </div>
+              <div class="p-2 text-center partner-logo-container">
+                <img src="ec1b548cb32ba7fe894abc87fd92a818.jpg" alt="Kyocera" style="max-height: 50px;">
+                <p class="mt-2 text-muted">Kyocera</p>
+              </div>
+              <div class="p-2 text-center partner-logo-container">
+                <img src="R.gif" alt="Adidas" style="max-height: 50px;">
+                <p class="mt-2 text-muted">Adidas</p>
+              </div>
+              <div class="p-2 text-center partner-logo-container">
+                <img src="OIP.jfif" alt="Fédération Française de Football" style="max-height: 50px;">
+                <p class="mt-2 text-muted">Fédération Française de Football</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.05);">
+        © 2024 Ma Banque. Tous droits réservés.
+      </div>
+    </footer>
+    
+    <!-- Script de Bootstrap à la fin du corps -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+</body>
+</html>

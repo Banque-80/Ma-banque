@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenue sur Ma Banque</title>
+    <!-- Lien vers Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <style>
+        /* CSS personnalisé pour les couleurs et l'image d'arrière-plan */
+        body {
+            /* Assurez-vous que le chemin vers votre image d'arrière-plan est correct */
+            background-image: url('CA_credit_agricole_01_color_RVB.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .navbar-custom {
+            background-color: rgba(255, 255, 255, 0.8);
+            border-bottom: 2px solid #1a5c37;
+        }
+        .login-card {
+            max-width: 450px;
+            margin: auto;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        .text-primary-custom {
+            color: #1a5c37 !important; /* Vert foncé pour le titre */
+        }
+        .btn-primary-custom {
+            background-color: #1a5c37;
+            border-color: #1a5c37;
+        }
+        .btn-primary-custom:hover {
+            background-color: #0d381c;
+            border-color: #0d381c;
+        }
+        .btn-secondary-custom {
+            color: #dc3545;
+            border-color: #dc3545;
+        }
+        .btn-secondary-custom:hover {
+            background-color: #dc3545;
+            color: white;
+        }
+        /* Styles pour le footer */
+        footer {
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barre de navigation (navbar) -->
+    <nav class="navbar navbar-expand-lg navbar-light navbar-custom">
+      <div class="container-fluid">
+        <!-- Logo de la banque -->
+        <a class="navbar-brand" href="#">
+          <img src="CA_credit_agricole_01_color_RVB.png" alt="Logo de la banque" width="40" height="40" class="d-inline-block align-text-top">
+          <span class="ms-2 fw-bold text-primary-custom">Ma Banque</span>
+        </a>
+        <div class="d-flex ms-auto">
+          <!-- Liens de navigation -->
+          <ul class="navbar-nav mb-2 mb-lg-0">
+            <li class="nav-item">
+              <!-- Bouton "À propos" -->
+              <button class="nav-link btn btn-link" onclick="alert('Informations sur la banque : Votre partenaire financier pour l\'avenir.');">À propos</button>
+            </li>
+            <li class="nav-item">
+              <!-- Bouton "Contact" pour ouvrir le modal -->
+              <button class="nav-link btn btn-link" data-bs-toggle="modal" data-bs-target="#contactModal">Contact</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Modal pour le contact -->
+    <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="contactModalLabel">Nous Contacter</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <p><strong>Numéro de téléphone :</strong> 01 23 45 67 89</p>
+            <p><strong>Adresse :</strong> 123 Rue de la Banque, 75001 Paris, France</p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contenu principal avec le formulaire -->
+    <div class="container d-flex flex-grow-1 justify-content-center align-items-center">
+        <div class="card login-card shadow-lg rounded-4 w-100">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <h1 class="fw-bold text-primary-custom">Accédez à votre compte</h1>
+                </div>
+
+                <form id="loginForm">
+                    <!-- Zone pour afficher les messages d'erreur -->
+                    <div id="error-message" class="alert alert-danger d-none" role="alert"></div>
+
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Identifiant</label>
+                        <input type="text" class="form-control rounded-pill" id="username" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Mot de passe</label>
+                        <input type="password" class="form-control rounded-pill" id="password" required>
+                    </div>
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary-custom btn-lg rounded-pill">Se connecter</button>
+                        <button type="button" class="btn btn-outline-secondary btn-lg rounded-pill mt-2 btn-secondary-custom">S'inscrire</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pied de page (footer) -->
+    <footer class="text-center text-lg-start bg-light mt-auto">
+      <div class="container p-4">
+        <div class="row">
+          <div class="col-lg-6 col-md-12 mb-4 mb-md-0">
+            <h5 class="text-uppercase text-primary-custom">Assistance Client</h5>
+            <p>
+              Pour toute question, n'hésitez pas à nous contacter par e-mail.
+            </p>
+          </div>
+
+          <div class="col-lg-6 col-md-6 mb-4 mb-md-0">
+            <h5 class="text-uppercase text-primary-custom">Contact</h5>
+            <ul class="list-unstyled mb-0">
+              <li>
+                <a href="mailto:support@mabanque.com" class="text-dark">support@mabanque.com</a>
+              </li>
+              <li>
+                <a href="mailto:reclamations@mabanque.com" class="text-dark">reclamations@mabanque.com</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.05);">
+        © 2024 Ma Banque. Tous droits réservés.
+      </div>
+    </footer>
+
+    <!-- Script de Bootstrap à la fin du corps -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <!-- Code JavaScript pour gérer la connexion -->
+     <!-- Code JavaScript pour gérer la connexion -->
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Empêche le formulaire de se soumettre
+
+            // Récupère les valeurs des champs
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('error-message');
+
+            // Vérifie les identifiants
+            if (username === 'Dermac78963' && password === 'M986324P') {
+                // Si les identifiants sont corrects, redirige vers la page du tableau de bord
+                window.location.href = 'dashboard.html';
+            } else {
+                // Si les identifiants sont incorrects, affiche un message d'erreur
+                errorMessage.textContent = 'Identifiant ou mot de passe incorrect.';
+                errorMessage.classList.remove('d-none'); // Affiche le message
+            }
+        });
+    </script>
+</body>
+</html>
